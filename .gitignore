@@ -29,8 +29,10 @@ social fakt-supabase-data-env.txt
 *database env*.txt
 *-env.txt
 
-# Notes locales contenant des jetons d'accès (ex. jeton GitHub) — jamais versionnées.
-fiiche.txt
+# Notes locales déposées à la racine (ex. fiche.txt contenant un jeton GitHub) :
+# jamais versionnées. Aucun .txt de la racine ne fait partie du projet
+# (robots.txt est dans public/).
+/*.txt
 
 # Collages bruts (sorties `docker ps`, journaux de build…) : ils peuvent contenir
 # des secrets d'infrastructure. Les notes .md de ce dossier restent versionnées.
