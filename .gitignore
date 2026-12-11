@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Figma Make runtime / generated entrypoint (auto-generated, must not be committed)
+__figma__entrypoint__.ts
+
+# Secrets & local environment. Real server secrets (service_role key, payment
+# keys, VAPID) live ONLY in `supabase secrets` / the host env — never here.
+.env
+.env.*
+!.env.example
+*.pem
+
+# LEAKED SECRET DUMP — self-hosted Supabase env (service_role key, JWT secret,
+# Postgres/MinIO/Dashboard passwords). MUST NEVER be committed.
+social fakts-database env.txt
+social fakt-supabase-data-env.txt
+*-supabase-data-env.txt
+*-data-env.txt
+*database env*.txt
+*-env.txt
+
+# Notes locales contenant des jetons d'accès (ex. jeton GitHub) — jamais versionnées.
+fiiche.txt
+
+# Collages bruts (sorties `docker ps`, journaux de build…) : ils peuvent contenir
+# des secrets d'infrastructure. Les notes .md de ce dossier restent versionnées.
+src/imports/pasted_text/*.txt
+
+# NOTE: utils/supabase/info.tsx is intentionally NOT ignored. It holds only the
+# public URL + anon key (publishable, protected by RLS) and is needed by the build.
+
+# Cloudflare / Wrangler : état local et secrets de développement
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Supabase CLI : état local
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+.cache/
+.env*
+vite.config.*.timestamp-*
+*-debug.log*
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+
+# Décisions d'outils de l'agent (état de la plateforme, pas du code source)
+/.tool-decisions/
+
+# La règle `.env*` ci-dessus ré-ignore les modèles : ils restent versionnés.
+!.env.example
+!.dev.vars.example

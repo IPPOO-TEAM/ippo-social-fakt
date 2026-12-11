@@ -1,11 +1,15 @@
 import { Bell, X, Search, User, Menu, CheckCheck, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import logoUrl from '../../imports/social_fakt_fav.jpg';
 import { useNotifications, notifIcon } from '../lib/notifications';
 import { useT } from '../lib/i18n';
+import { THEME_COLOR } from '../lib/pwa';
 import { LangSwitcher } from './LangSwitcher';
+
+// Surface crème du header ; le fond blanc du JPG du logo s'y fond (multiply).
+const HEADER_SURFACE = '#FCF6EC';
 
 interface Props {
   title?: string;
@@ -15,14 +19,34 @@ interface Props {
   onOpenMenu?: () => void;
 }
 
+/** Logo du header et sa signature. */
+function HeaderBrand() {
+  return (
+    <span className="flex flex-col items-end gap-1">
+      <img
+        src={logoUrl}
+        alt="IPPOO Social Fakts"
+        draggable={false}
+        className="h-[30px] sm:h-8 w-auto rounded-none select-none object-contain mix-blend-multiply"
+      />
+      <span
+        className="sf-masthead-signature text-[9px] sm:text-[10px] leading-none tracking-[0.08em] text-[#6E685F] whitespace-nowrap"
+        style={{ fontFamily: 'var(--ff-mono)' }}
+      >
+        by APTDC-Z-UP.2/TDO
+      </span>
+    </span>
+  );
+}
+
 export function AppHeader({ title, onOpenSearch, onOpenProfile, onOpenMenu }: Props) {
   const [notifOpen, setNotifOpen] = useState(false);
   const { items: notifications, unread, markRead, markAllRead } = useNotifications();
   const t = useT();
   const navigate = useNavigate();
 
-  // Le header est toujours sur fond blanc opaque : on force les icônes en
-  // sombre pour rester lisibles, y compris en mode sombre.
+  // Le header est toujours sur fond crème opaque : on force les icônes en
+  // sombre pour rester lisibles, y compris en mode sombre (cf. theme.css).
   const iconBtn: React.CSSProperties = {
     width: 36, height: 36, borderRadius: 9999,
     background: 'transparent', color: '#1a1a1a',
@@ -31,28 +55,39 @@ export function AppHeader({ title, onOpenSearch, onOpenProfile, onOpenMenu }: Pr
 
   return (
     <header
-      className="sticky top-0 z-40"
-      style={{
-        background: '#FFFFFF',
-        borderBottom: '1px solid rgba(60, 60, 67, 0.18)',
-        paddingTop: 'env(safe-area-inset-top)',
-      }}
+      className="sf-masthead sticky top-0 z-40"
+      style={{ background: HEADER_SURFACE, paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <div className="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <img
-            src={logoUrl}
-            alt="IPPOO Social Fakts"
-            className="flex-shrink-0"
-            style={{ height: 30, width: 'auto', maxWidth: 168, objectFit: 'contain' }}
-          />
+      {/* Filets haut et bas du header, à la couleur de la PWA (theme_color du manifest) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 h-[3px] z-10"
+        style={{ top: 'calc(env(safe-area-inset-top) + 3px)', backgroundColor: THEME_COLOR }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[3px] h-[3px] z-10"
+        style={{ backgroundColor: THEME_COLOR }}
+      />
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-6 h-[72px] lg:h-[80px]">
+        <div className="flex items-center gap-6 h-full min-w-0">
+          <Link to="/" className="shrink-0" aria-label={`IPPOO Social Fakts by APTDC-Z-UP.2/TDO · ${t('nav.home')}`}>
+            <HeaderBrand />
+          </Link>
+          {/* Rubrique courante, soulignée sur le filet bas (masquée sur mobile, faute de place) */}
           {title && (
-            <span className="truncate" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '1.05rem', color: '#1a1a1a', letterSpacing: '-0.01em' }}>
-              {title}
+            <span className="relative hidden sm:flex items-center h-full min-w-0">
+              <span
+                className="sf-masthead-title truncate text-[11px] uppercase tracking-[0.14em] text-[#0B0F14]"
+                style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500 }}
+              >
+                {title}
+              </span>
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-[6px] h-[3px]" style={{ backgroundColor: THEME_COLOR }} />
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1 flex-shrink-0">
+        <div className="sf-masthead-actions flex items-center gap-1 flex-shrink-0">
           {onOpenProfile && (
             <button
               onClick={onOpenProfile}

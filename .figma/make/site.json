@@ -1,0 +1,12 @@
+{
+  "title": "IPPOO Social-Fact",
+  "description": "Le média communautaire béninois : actualités, podcasts, vidéos, radio en direct, opportunités, prix des marchés.",
+  "language": "fr",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

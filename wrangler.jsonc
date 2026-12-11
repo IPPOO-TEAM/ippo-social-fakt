@@ -1,0 +1,34 @@
+/**
+ * Cloudflare Workers — IPPOO Social-Fact (SPA Vite servie en assets statiques).
+ *
+ * Déploiement automatique : Workers Builds (Worker « ippo-social-fakt ») à chaque
+ * push sur `main` du dépôt GitHub IPPOO-TEAM/ippo-social-fakt.
+ *   - Commande de build       : pnpm run build
+ *   - Commande de déploiement : npx wrangler deploy
+ * Déploiement manuel : pnpm run build && npx wrangler deploy
+ *
+ * `name` doit rester identique au nom du Worker dans le tableau de bord Cloudflare,
+ * sinon Workers Builds refuse le déploiement.
+ */
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "ippo-social-fakt",
+  "compatibility_date": "2026-12-01",
+
+  // Exécuté par `wrangler deploy` juste avant l'envoi : prépare dist/ pour la
+  // production (site indexable, robots.txt de production, en-têtes de cache).
+  // Voir cloudflare/postbuild.mjs.
+  "build": {
+    "command": "node cloudflare/postbuild.mjs"
+  },
+
+  "assets": {
+    "directory": "./dist",
+    // Application monopage (react-router) : toute route inconnue renvoie index.html.
+    "not_found_handling": "single-page-application"
+  }
+
+  // Domaine de production : déjà rattaché au Worker dans le tableau de bord.
+  // Pour le piloter depuis ce fichier (zone ippoo-aptdc.com gérée par Cloudflare) :
+  // "routes": [{ "pattern": "socialfakt.ippoo-aptdc.com", "custom_domain": true }]
+}

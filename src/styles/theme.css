@@ -787,3 +787,15 @@ div[class*="space-y-"] > button[class*="bg-white"][class*="text-left"] + button[
 .flex.flex-col > .card + .card {
   border-top: 1px solid rgba(60, 60, 67, 0.18);
 }
+
+/* 22. Header (masthead) — surface crème, filets à la couleur de la PWA et
+   signature « by APTDC-Z-UP.2/TDO » en IBM Plex Mono. Le header reste clair
+   en mode sombre : on y rétablit les encres et fonds d'origine que les règles
+   `.dark` globales inversent, pour garder signature, rubrique et boutons lisibles. */
+:root {
+  --ff-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+.dark .sf-masthead .sf-masthead-signature { color: #6E685F !important; }
+.dark .sf-masthead .sf-masthead-title { color: #0B0F14 !important; }
+.dark .sf-masthead .sf-masthead-actions > button { color: #1a1a1a !important; }
+.dark .sf-masthead .sf-masthead-actions > button.bg-\[\#FAFAFA\] { background-color: #FAFAFA !important; }

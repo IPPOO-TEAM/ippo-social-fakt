@@ -10,6 +10,8 @@ const APP_NAME = 'IPPOO Social-Fact';
 const APP_SHORT_NAME = 'Social Fakts';
 const APP_DESCRIPTION = 'Le média communautaire béninois : actualités, podcasts, vidéos, radio en direct, opportunités, prix marchés.';
 const ICON_BG = '#ffffff';
+// Couleur de la PWA (theme_color du manifest), reprise par les filets du header.
+export const THEME_COLOR = '#0066FF';
 
 // Construit le manifest. `maskableSrc` est une version « paddée » de l'icône
 // (logo centré sur fond avec marge de sécurité) pour qu'elle ne soit PAS
@@ -24,7 +26,7 @@ function buildManifest(maskableSrc: string) {
     display: 'standalone',
     orientation: 'portrait',
     background_color: ICON_BG,
-    theme_color: '#0066FF',
+    theme_color: THEME_COLOR,
     lang: 'fr',
     categories: ['news', 'social', 'lifestyle'],
     icons: [
@@ -95,7 +97,7 @@ export function installPwaMeta() {
   if (installed || typeof window === 'undefined') return;
   installed = true;
 
-  ensureMeta('theme-color', '#0066FF');
+  ensureMeta('theme-color', THEME_COLOR);
   ensureMeta('apple-mobile-web-app-capable', 'yes');
   ensureMeta('apple-mobile-web-app-status-bar-style', 'default');
   ensureMeta('apple-mobile-web-app-title', APP_SHORT_NAME);

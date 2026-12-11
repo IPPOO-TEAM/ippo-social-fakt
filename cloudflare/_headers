@@ -1,0 +1,8 @@
+# En-têtes HTTP servis par Cloudflare (Workers static assets).
+# Copié dans dist/ par cloudflare/postbuild.mjs lors de `wrangler deploy`.
+# Les en-têtes de sécurité (nosniff, X-Frame-Options, HSTS…) sont déjà ajoutés
+# au niveau de la zone ippoo-aptdc.com : inutile de les dupliquer ici.
+
+# Fichiers Vite fingerprintés (hash dans le nom) : cache navigateur d'un an.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
